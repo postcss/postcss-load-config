@@ -476,6 +476,12 @@ Tidelift will coordinate the fix and disclosure.
       <br />
       <a href="https://github.com/DeepanshuPal">Deepanshu Pal</a>
     </td>
+    <td align="center">
+      <img width="150" height="150"
+        src="https://github.com/JohnAdib.png?v=3&s=150">
+      <br />
+      <a href="https://github.com/JohnAdib">MrAdib</a>
+    </td>
   </tr>
   <tbody>
 </table

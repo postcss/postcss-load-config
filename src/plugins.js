@@ -62,6 +62,7 @@ async function plugins(config, file) {
       if (plugin.default) plugin = plugin.default
 
       if (plugin.postcss === true) {
+        if (plugin === list[i] && typeof plugin === 'function') return
         plugin = plugin()
       } else if (plugin.postcss) {
         plugin = plugin.postcss
