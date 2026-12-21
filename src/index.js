@@ -23,7 +23,7 @@ async function processResult(ctx, result) {
   let projectConfig = interopRequireDefault(result.config).default || {}
 
   if (typeof projectConfig === 'function') {
-    projectConfig = projectConfig(ctx)
+    projectConfig = await projectConfig(ctx)
   } else {
     projectConfig =  { ...projectConfig, ...ctx }
   }

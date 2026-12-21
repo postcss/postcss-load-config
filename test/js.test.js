@@ -150,3 +150,28 @@ describe('Array', () => {
     equal(config.file, resolve(expectedPath))
   }
 })
+
+describe('Async function', () => {
+  test('Load Config - postcss.config.cjs', async () => {
+    let config = await postcssrc(ctx, 'test/js/async/cjs')
+    assertExpectedConfig(config, 'test/js/async/cjs/postcss.config.cjs')
+  })
+
+  test('Load Config - postcss.config.mjs', async () => {
+    let config = await postcssrc(ctx, 'test/js/async/esm')
+    assertExpectedConfig(config, 'test/js/async/esm/postcss.config.mjs')
+  })
+
+  function assertExpectedConfig(config, expectedPath) {
+    deepStrictEqual(config.options, {
+      map: false,
+      parser: require('sugarss')
+    })
+
+    equal(config.plugins.length, 2)
+    equal(typeof config.plugins[0], 'object')
+    equal(typeof config.plugins[1], 'object')
+
+    equal(config.file, resolve(expectedPath))
+  }
+})
